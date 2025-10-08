@@ -20,6 +20,10 @@ class Book(models.Model):
     def get_absolute_url(self):
         return reverse('model-detail-view', args=[str(self.id)])
     
+    def display_genre(self):
+        return ", ".join([ genre.name for genre in self.genre.all()[:3]])
+    display_genre.short_description = 'Genre'
+    
 class BookInstance(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, help_text=" ")
 
@@ -35,12 +39,14 @@ class BookInstance(models.Model):
     )
 
     status = models.CharField(max_length=1, choices=LOAN_STATUS, blank=True, default='m', help_text='Book Availability')
-
+    
     class Meta:
         ordering = ["due_back"]
     
     def __str__(self):
         return '%s (%s)' % (self.id, self.book.title) 
+    
+
 # f47ac10b-58cc-4372-a567-0e02b2c3d479 (Война и мир)
 
 class Author(models.Model):
