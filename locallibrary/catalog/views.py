@@ -11,8 +11,11 @@ def index(request):
 
     num_authors = Author.objects.count()
 
+    num_visits = request.session.get('num_visits', 0)
+    request.session['num_visits'] = num_visits+1
+
     return render(
-        request, 'index.html', context={'num_books': num_books, 'num_instances': num_instances, 'num_num_instance_available': num_num_instance_available, 'num_authors': num_authors}
+        request, 'index.html', context={'num_books': num_books, 'num_instances': num_instances, 'num_num_instance_available': num_num_instance_available, 'num_authors': num_authors, 'num_visits': num_visits}
     )
 
 class BookListView(generic.ListView):
@@ -34,6 +37,7 @@ class BookListView(generic.ListView):
 
 class BookDetailView(generic.DetailView):
     model = Book
+
     
 
 

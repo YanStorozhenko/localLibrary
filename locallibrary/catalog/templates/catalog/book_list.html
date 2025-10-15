@@ -19,5 +19,9 @@
     {% if some_data %}
         <p>Additional data: {{ some_data }}</p>
     {% endif %}
+
+      <p>
+    You have visited this page {{count_visit}} {% if count_visit == 1 %} time {% else %} times {% endif %}
+  </p>
 </body>
 </html>
