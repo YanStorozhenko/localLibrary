@@ -1,7 +1,10 @@
 from django.shortcuts import render
 from .models import Book, Author, BookInstance, Genre
 from django.views import generic
+from django.contrib.auth.decorators import login_required
 
+
+@login_required
 def index(request):
     num_books = Book.objects.all().count()
 
@@ -37,6 +40,10 @@ class BookListView(generic.ListView):
 
 class BookDetailView(generic.DetailView):
     model = Book
+
+    def get_queryset(self):
+        return Book.objects.all()
+
 
     
 
